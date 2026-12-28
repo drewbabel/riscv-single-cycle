@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drewbabel/riscv-single-cycle/actions/workflows/ci.yml/badge.svg)](https://github.com/drewbabel/riscv-single-cycle/actions/workflows/ci.yml)
 
-A single-cycle RV32I processor in SystemVerilog that boots FreeRTOS on a Digilent Basys 3, with:
+A single-cycle RV32I processor that boots FreeRTOS on a Digilent Basys 3, with:
 
 - One instruction per clock, with the `pc` register, register file, data memory, CSR file, and timer as the only sequential state.
 - Zicsr control registers, machine-mode traps, and a core-local timer that redirects the next-PC multiplexer ahead of any branch or sequential fetch.
