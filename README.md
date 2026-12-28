@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drewbabel/riscv-single-cycle/actions/workflows/ci.yml/badge.svg)](https://github.com/drewbabel/riscv-single-cycle/actions/workflows/ci.yml)
 
-A single-cycle RV32I processor in SystemVerilog that boots FreeRTOS on a Digilent Basys 3, with:
+A single-cycle RV32I processor that boots FreeRTOS on a Digilent Basys 3, with:
 
 - One instruction per clock, with the `pc` register, register file, data memory, CSR file, and timer as the only sequential state.
 - Zicsr control registers, machine-mode traps, and a core-local timer that redirects the next-PC multiplexer ahead of any branch or sequential fetch.
@@ -72,8 +72,9 @@ Utilization comes from AMD Vivado 2026.1 out-of-context synthesis for the Xilinx
 make MOD=alu                                # run a module's testbench
 make wave MOD=alu                           # run the testbench and open the waveform in Surfer
 make formal MOD=alu                         # run the module's SymbiYosys proof
+make formal wave MOD=alu                    # run the proof and open the waveform if it fails
+make formal view MOD=alu                    # open a past formal waveform in Surfer
 make trace MOD=alu                          # print a formal counterexample as text
-make view-formal MOD=alu                    # open a formal waveform in Surfer
 bash formal/rvfi/run.sh                     # run the full riscv-formal proof of the core
 make hex PROG=program                       # assemble tests/program.s to a hex image
 make cosim PROG=cosim1                      # lockstep-compare a program against Spike
